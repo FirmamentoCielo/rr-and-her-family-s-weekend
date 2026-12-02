@@ -1,0 +1,197 @@
+.hotpot {
+  --hotpot-ink: #4f2e28;
+  --hotpot-cream: #fff1d5;
+  --hotpot-brown: #96573f;
+  width: min(820px, calc(100% - 26px));
+  max-height: calc(100% - 26px);
+  padding: 0;
+  border: 1px solid #d49c69;
+  border-radius: 23px;
+  background: #fcf0d9;
+  color: var(--hotpot-ink);
+  box-shadow: 0 24px 64px #3d271d67;
+}
+.hotpot::backdrop { background: #2d211eaa; backdrop-filter: blur(3px); }
+.hotpot-shell { padding: clamp(9px, 2vw, 18px); text-align: center; }
+.hotpot-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.hotpot-head h2 { margin: 0 0 0 4px; font-size: clamp(23px, 4vw, 34px); }
+.hotpot button[hidden], .hotpot [hidden] { display: none; }
+.hotpot button:focus-visible { outline-offset: 3px; outline: 3px solid #653a30; }
+.hotpot-close, .hotpot-menu button, .hotpot-replay {
+  min-height: 42px;
+  padding: 5px 14px;
+  border: 1px solid #cb9971;
+  border-radius: 10px;
+  color: var(--hotpot-ink);
+  background: #fff6e4;
+  font-size: 15px;
+  font-weight: 700;
+}
+.hotpot-close:hover, .hotpot-menu button:hover, .hotpot-replay:hover { background: #ffdfa8; }
+.hotpot-table {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #9a5f46;
+  border-radius: 14px;
+  background: #ad7356;
+}
+.hotpot-table > img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hotpot-target {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: var(--hotpot-ink);
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+.hotpot-target:disabled { cursor: default; }
+.hotpot-target:not(:disabled):hover, .hotpot-target.is-drop-target { border-color: #fff1cbb5; box-shadow: 0 0 14px #ffe0a4; }
+.hotpot-target[draggable="true"] { cursor: grab; touch-action: manipulation; }
+.hotpot-pot { left: 50%; top: 47%; width: 32%; height: 47%; }
+.hotpot-bowl { left: 50%; width: 15%; height: 24%; }
+.lamb-bowl { top: 11.5%; }
+.boy-bowl { top: 83%; }
+.hotpot-plate { left: 16%; top: 50%; width: 20%; height: 29%; }
+.hotpot-label {
+  position: absolute;
+  top: 44%;
+  left: calc(100% + 6px);
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #593c2c;
+  background: #fff3d7eb;
+  font-weight: 700;
+  font-size: clamp(12px, 2vw, 14px);
+  white-space: nowrap;
+}
+.hotpot-bites { display: flex; gap: 3px; }
+.hotpot-pot-food { position: relative; z-index: 1; }
+.hotpot-table[data-phase="simmer"] .hotpot-pot-food { opacity: .55; }
+.hotpot-table[data-phase="ready"] .hotpot-pot-food { animation: hotpot-bob 1.4s ease-in-out infinite; }
+.hotpot-table[data-phase="lifted"] .hotpot-pot-food { transform: translateY(-16px) rotate(-9deg); }
+.hotpot-steam {
+  inset: 22% 12%;
+  position: absolute;
+  pointer-events: none;
+}
+.hotpot-steam i {
+  position: absolute;
+  bottom: 14%;
+  left: 29%;
+  width: 8%;
+  aspect-ratio: 1;
+  border: 1px solid #fff1cda0;
+  border-radius: 50%;
+  animation: hotpot-bubble 1.7s ease-out infinite;
+}
+.hotpot-steam i:nth-child(2) { left: 58%; bottom: 22%; animation-delay: -.6s; }
+.hotpot-steam i:nth-child(3) { left: 47%; bottom: 6%; animation-delay: -1.1s; }
+@keyframes hotpot-bubble {
+  0% { opacity: 0; transform: translateY(8px) scale(.6); }
+  30% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.35); }
+}
+@keyframes hotpot-bob { 50% { transform: translateY(-5px) rotate(-5deg); } }
+.hotpot-food {
+  display: inline-block;
+  width: clamp(18px, 4.4vw, 31px);
+  height: clamp(15px, 3.8vw, 26px);
+  box-shadow: 0 2px 4px #4e2b2942;
+}
+.food-beef {
+  border: 1px solid #a94c54;
+  border-radius: 45% 26% 43% 28%;
+  background: repeating-linear-gradient(151deg,#ba5358 0 5px,#edb7a4 5px 7px,#d47170 7px 12px);
+  rotate: -9deg;
+}
+.food-shrimp {
+  border: 1px solid #c67a5d;
+  border-radius: 48% 54% 39% 47%;
+  background: radial-gradient(ellipse at 31% 25%,#ffe9c4,#edab8a 62%,#d78770 85%);
+}
+.food-greens {
+  border: 1px solid #52683d;
+  border-radius: 75% 18% 62% 15%;
+  background: linear-gradient(137deg,#83a85b 43%,#c5ce84 45% 52%,#547748 54%);
+  rotate: 8deg;
+}
+.hotpot-bites .hotpot-food { width: clamp(14px,3.5vw,23px); height: clamp(12px,3vw,20px); }
+.hotpot-flying { position: absolute; z-index: 3; pointer-events: none; }
+.hotpot-message { margin: 12px 0 8px; min-height: 23px; line-height: 1.55; color: #7e3e30; font-weight: 700; }
+.hotpot-menu { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 6px; }
+.hotpot-menu button { display: flex; align-items: center; gap: 8px; }
+.hotpot-orders { margin: 6px 0 0; font-size: 14px; color: #694735; line-height: 1.5; }
+.hotpot-orders:empty { display: none; }
+.hotpot-replay { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .hotpot-steam i, .hotpot-table[data-phase="ready"] .hotpot-pot-food { animation: none; }
+}
+
+
+#hotpot .hotpot-table > img { transform: rotate(180deg); }
+#hotpot .hotpot-pot { top: 53%; }
+#hotpot .lamb-bowl { top: 88.5%; }
+#hotpot .boy-bowl { top: 17%; }
+#hotpot .hotpot-plate { left: 84%; }
+#hotpot .hotpot-food { width: clamp(27px,6vw,55px); height: clamp(23px,5vw,45px); }
+#hotpot .hotpot-bites .hotpot-food { width: clamp(25px,5vw,42px); height: clamp(21px,4vw,35px); }
+.meal-picker { width: min(780px, calc(100% - 26px)); }
+.meal-choices, .sushi-menu { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.meal-choices button {
+  padding: 0; overflow: hidden; border-radius: 12px; border: 1px solid #c89367;
+  color: #59372a; background: #fff5df; font-weight: 700;
+}
+.meal-choices img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.meal-choices button:first-child img { transform: rotate(180deg); }
+.meal-choices button span { display: block; padding: 9px 4px; }
+.meal-choices button:hover { background: #f8d4a2; }
+.sushi-screen { padding: 15px; border: 8px solid #624437; border-radius: 16px; background: #fff6dc; }
+.sushi-screen h3 { margin: 0 0 14px; font-size: 23px; }
+.sushi-menu { grid-template-columns: repeat(2,1fr); }
+.sushi-menu button {
+  display: grid; justify-items: center; gap: 9px; padding: 10px 6px;
+  background: #f7e4bf; color: #523829; border: 1px solid #ca9a70; border-radius: 10px; font-weight: 700;
+}
+.sushi-menu button:hover { background: #f7d09e; }
+.sushi-table, .pizza-board { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid #9a5f46; }
+.sushi-table img, .pizza-board img { width: 100%; aspect-ratio: 3/2; display: block; object-fit: cover; }
+.sushi-belt { position: absolute; inset: 0; pointer-events: none; }
+.sushi-delivery {
+  position: absolute; top: 43%; left: 50%; translate: -50% -50%;
+  padding: 0; border: 0; border-radius: 50%; background: transparent;
+  pointer-events: auto; transition: left .6s ease, top .6s ease;
+  animation: sushi-arrive 1.9s ease-out both;
+}
+.sushi-delivery.sushi-to-boy { left: 87%; top: 65%; animation: none; }
+.sushi-delivery.sushi-to-lamb { top: 74%; animation: none; }
+@keyframes sushi-arrive { from { transform: translateX(-57vw); } to { transform: translateX(0); } }
+.sushi-icon {
+  position: relative; display: grid; place-items: center;
+  width: clamp(58px, 12vw, 108px); aspect-ratio: 1.7;
+  border: 2px solid #a7aa85; border-radius: 50%;
+  background: radial-gradient(ellipse,#faf0cb 55%,#dadcaa 59%,#f4daa8 67%);
+  box-shadow: 0 4px 6px #4730235c;
+}
+.sushi-icon i {
+  position: absolute; width: 69%; height: 49%; top: 20%; border-radius: 36% 38% 34% 30%;
+  box-shadow: 0 6px 0 #fff0ca;
+}
+.sushi-burger i { background: repeating-linear-gradient(16deg,#895045 0 5px,#aa7050 6px 10px); border: 2px solid #724336; }
+.sushi-roast i { background: repeating-linear-gradient(155deg,#9d5149 0 5px,#d6906b 6px 8px); border: 2px solid #a85949; }
+.sushi-salmon i { background: repeating-linear-gradient(145deg,#e77e60 0 7px,#ffc09c 7px 9px); box-shadow: 5px 6px 0 #e79068; }
+.sushi-ramen { aspect-ratio: 1.35; background: #b46e4f; border-color: #f9dba4; }
+.sushi-ramen i { inset: 15% 11%; width: auto; height: auto; border-radius: 50%; box-shadow: none;
+  background: repeating-radial-gradient(ellipse at 44% 58%,#dcaa68 0 3px,#f2cb7d 3px 7px);
+}
+.sushi-ramen i::after { content: ""; position: absolute; top: 18%; right: 10%; width: 30%; aspect-ratio: 1.2; border-radius: 50%; background: radial-gradient(ellipse,#dd883b 30%,#ffebbc 34%); }
+.pizza-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sushi-delivery { animation-duration: .3s; transition: none; }
+}
+

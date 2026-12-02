@@ -1,0 +1,95 @@
+.sleep-dialog {
+  width: min(800px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border-radius: 22px;
+  border: 1px solid #907d9e;
+  background: #31283b;
+  color: #fff1db;
+  box-shadow: 0 20px 64px #20172488;
+}
+.sleep-dialog::backdrop { background: #221d2fae; backdrop-filter: blur(3px); }
+.sleep-shell { padding: clamp(10px, 2vw, 18px); }
+.sleep-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.sleep-head h2 { margin: 0; font-size: clamp(23px, 4vw, 34px); }
+.sleep-dialog button { color: #5c3944; background: #fff1d4; border: 1px solid #d3a982; border-radius: 999px; min-height: 44px; padding: 5px 13px; font-weight: 700; }
+.sleep-dialog button:hover { background: #ffdbad; }
+.sleep-dialog button[hidden], .sleep-asleep[hidden] { display: none; }
+.sleep-picture { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; background: #76515a; }
+.sleep-art { width: 100%; aspect-ratio: 3/2; display: block; object-fit: cover; }
+.sleep-quilt-layer {
+  position: absolute; inset: 0;
+  mask-image: linear-gradient(to bottom, transparent 48%, #000 61%);
+  pointer-events: none;
+}
+.sleep-quilt-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform-origin: center bottom;
+  transform: scaleY(var(--quilt-scale, 1));
+}
+.sleep-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at var(--moon-x, 87%) var(--moon-y, 15%), #30395516 4%, #1a203fd9 65%, #1e203af0 100%);
+  opacity: 0; transition: opacity .7s ease;
+}
+.sleep-picture[data-phase="asleep"] .sleep-shade { opacity: .96; }
+.sleep-picture:is([data-phase="snuggle"],[data-phase="lamp"],[data-phase="asleep"]) .sleep-quilt-art {
+  animation: sleep-tuck 1.18s ease-in-out forwards;
+}
+@keyframes sleep-tuck {
+  0% { transform: scaleY(var(--quilt-scale, 1)); }
+  38% { transform: scaleY(1.115) skewX(-1.15deg); }
+  76% { transform: scaleY(1.045) skewX(.9deg); }
+  100% { transform: scaleY(1.055); }
+}
+.sleep-dialog .sleep-lamp, .sleep-dialog .sleep-quilt, .sleep-dialog .sleep-curtain {
+  position: absolute; width: 24%; height: 28%; min-height: 44px;
+  translate: -50% -50%; display: grid; place-items: end center;
+  background: transparent; border: 0; padding: 0;
+}
+.sleep-dialog .sleep-lamp { left: var(--lamp-x, 13.5%); top: var(--lamp-y, 35%); }
+.sleep-dialog .sleep-quilt { left: 49%; top: 80%; width: 42%; touch-action: none; cursor: grab; }
+.sleep-dialog .sleep-lamp:hover, .sleep-dialog .sleep-quilt:hover { background: #fff5dd15; }
+.sleep-lamp span, .sleep-quilt span, .sleep-curtain span {
+  color: #573b45; background: #fff0d3; padding: 5px 12px; border-radius: 999px;
+  box-shadow: 0 2px 8px #2c1f2255; white-space: nowrap;
+}
+.sleep-asleep {
+  display: grid;
+  place-items: center;
+  margin: 10px 0 2px;
+  animation: sleep-show .7s ease both;
+}
+.sleep-picture[data-phase="asleep"] + .sleep-hint { display: none; }
+@keyframes sleep-show { from { opacity: 0; } to { opacity: 1; } }
+.sleep-hint { min-height: 22px; margin: 12px 0 2px; text-align: center; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) {
+  .sleep-shade { transition: none; }
+  .sleep-asleep, .sleep-picture:is([data-phase="snuggle"],[data-phase="lamp"],[data-phase="asleep"]) .sleep-quilt-art { animation: none; }
+}
+
+
+.sleep-curtain-cloth {
+  position: absolute;
+  inset: 0 6.5% 49.5% 71.5%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sleep-curtain-cloth::before, .sleep-curtain-cloth::after {
+  content: "";
+  position: absolute;
+  top: -2%; bottom: 0; width: 51%;
+  border-radius: 0 0 9% 8%;
+  background: repeating-linear-gradient(95deg,#9b7666 0%,#c5a38a 12%,#baa08f 22%,#a68474 35%);
+  box-shadow: inset 0 0 16px #54445854;
+  transition: transform .6s ease-in-out;
+}
+.sleep-curtain-cloth::before { left: 0; transform: translateX(-103%); }
+.sleep-curtain-cloth::after { right: 0; transform: translateX(103%); }
+.sleep-picture:not([data-phase="curtain"]) .sleep-curtain-cloth::before,
+.sleep-picture:not([data-phase="curtain"]) .sleep-curtain-cloth::after { transform: translateX(0); }
+.sleep-dialog .sleep-curtain { top: 30%; left: 83%; }
+.sleep-asleep button { font-size: clamp(18px,3vw,25px); padding: 8px 19px; }
+@media (prefers-reduced-motion: reduce) {
+  .sleep-curtain-cloth::before, .sleep-curtain-cloth::after { transition: none; }
+}

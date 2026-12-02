@@ -1,0 +1,9 @@
+.fair-head .fair-actions, .sugar-tools, .sugar-shapes {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.fair-head .fair-actions { justify-content: flex-end; }
+.sugar-tools { justify-content: center; margin-top: 12px; }
+.sugar-stage canvas { touch-action: none; cursor: crosshair; }
+.sugar-shapes button[aria-pressed="true"] { background:#f2ba7e; border-color:#fff0b8; }
+.sugar-tools progress { width: clamp(80px,20vw,160px); accent-color: #eeae68; }
+

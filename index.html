@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf1dd">
+  <title>小羊一家的周末</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="city-tour.css">
+  <link rel="stylesheet" href="hotpot.css">
+  <link rel="stylesheet" href="sleep.css">
+  <link rel="stylesheet" href="temple-fair.css">
+  <link rel="stylesheet" href="sugar.css">
+  <link rel="stylesheet" href="team.css">
+  <script defer src="weekend.js"></script>
+  <script defer src="photos.js"></script>
+  <script defer src="city-tour-art.js"></script>
+  <script defer src="city-tour.js"></script>
+  <script defer src="hotpot.js"></script>
+  <script defer src="meals.js"></script>
+  <script defer src="sleep.js"></script>
+  <script defer src="temple-fair.js"></script>
+  <script defer src="sugar.js"></script>
+  <script defer src="team.js"></script>
+</head>
+<body>
+  <audio id="weekend-bgm" src="audio/carefree.ogg" preload="metadata" loop></audio>
+  <main class="storybook" id="home">
+    <header class="cover">
+      <div class="flourish" aria-hidden="true">♥</div>
+      <div class="title-row">
+        <h1>小羊一家的周末</h1>
+        <button class="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span class="music-label">开启音乐</span></button>
+      </div>
+      <p>小羊 周末到了 去看看大家在做什么吧</p>
+    </header>
+    <div class="map-layout">
+      <nav class="map-links" aria-label="周末栏目">
+        <a href="#team-members">Team Members</a>
+        <a href="#photos">Photos</a>
+      </nav>
+      <section class="atlas" aria-label="周末地图">
+        <img class="map-art" src="art/map-snow-world.webp" alt="地图上，一条铁轨连起北京和荆州，右下角的雪地小路通向冰雕和松林。">
+        <button class="place family" data-scene="family" aria-haspopup="dialog">
+          <span class="window-light" aria-hidden="true"></span><span class="place-name">小羊家</span>
+        </button>
+        <button class="place rental" data-scene="rental" aria-haspopup="dialog">
+          <span class="window-light" aria-hidden="true"></span><span class="place-name">小羊的男朋友的出租屋</span>
+        </button>
+        <button class="place jingzhou" data-scene="jingzhou" aria-haspopup="dialog"><span class="place-name">小羊的男朋友的家</span></button>
+        <p class="snow-world place-name">那里看起来好冷呀 我们下次穿的多多的再去吧！</p>
+      </section>
+    </div>
+  </main>
+  <main id="team-members" class="subpage" hidden>
+    <header class="subpage-heading">
+      <div class="title-row">
+        <a class="home-nav" href="#home">回到首页</a>
+        <h1 tabindex="-1">Team Members</h1>
+      </div>
+      <p>点照片，看看背面写了什么。</p>
+    </header>
+    <div class="team-grid">
+      <button type="button" class="team-card" aria-label="小羊的爸爸，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-dad.jpg" alt="">
+            <span class="team-name">小羊的爸爸</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊的爸爸</span>
+            <span class="team-bio">被丈母娘称为最最能干的并且在十里八乡最帅的大企业家</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="team-card" aria-label="小羊的妈妈，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-mom.jpg" alt="">
+            <span class="team-name">小羊的妈妈</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊的妈妈</span>
+            <span class="team-bio">致力于艺术事业的最最优秀的钢琴家和最最耀眼的画家</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="team-card" aria-label="小羊，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-lamb.jpg" alt="">
+            <span class="team-name">小羊</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊</span>
+            <span class="team-bio">世界上最最幸福的羊 有好多好多爱她的羊 爱吃小蛋糕 但是居然爱吃葡萄皮</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="team-card" aria-label="小羊的男朋友，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-boy.jpg" alt="">
+            <span class="team-name">小羊的男朋友</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊的男朋友</span>
+            <span class="team-bio">世界上另一个最最幸福的羊 爱着小羊和他的家羊们</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="team-card" aria-label="小羊男朋友的妈妈，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-boy-mom.jpg" alt="">
+            <span class="team-name">小羊男朋友的妈妈</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊男朋友的妈妈</span>
+            <span class="team-bio">一只很喜欢小羊而且从未体验过乡村生活但是十分向往的羊</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="team-card" aria-label="小羊男朋友的奶奶，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-grandma.jpg" alt="">
+            <span class="team-name">小羊男朋友的奶奶</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊男朋友的奶奶</span>
+            <span class="team-bio">一只即使年纪大了也在周游世界的身体健康的羊</span>
+          </span>
+        </span>
+      </button>
+    </div>
+    <footer class="team-credit"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037" target="_blank" rel="noopener">《Carefree》 · Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></footer>
+  </main>
+  <main id="photos" class="subpage" hidden>
+    <header class="subpage-heading">
+      <div class="title-row">
+        <a class="home-nav" href="#home">回到首页</a>
+        <h1 tabindex="-1">Photos</h1>
+      </div>
+    </header>
+    <div class="photo-grid">
+      <figure class="album-photo" data-photo="fair">
+        <div class="photo-print">
+          <img alt="小羊和爸爸妈妈在舞狮现场的像素合照" hidden>
+          <span>还没拍照</span>
+        </div>
+        <figcaption>
+          庙会 · 舞狮合照
+          <a class="photo-download" download="小羊一家的舞狮合照.png" hidden>下载照片</a>
+        </figcaption>
+      </figure>
+      <figure class="album-photo" data-photo="park">
+        <div class="photo-print">
+          <img alt="小羊和男朋友在野餐垫上的像素合照" hidden>
+          <span>还没拍照</span>
+        </div>
+        <figcaption>
+          朝阳公园 · 野餐合照
+          <a class="photo-download" download="小羊和男朋友的野餐合照.png" hidden>下载照片</a>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+  <dialog class="scene" aria-labelledby="scene-title">
+    <div class="scene-card">
+      <header class="scene-header">
+        <h2 id="scene-title"></h2>
+        <form method="dialog"><button class="close" aria-label="返回地图" autofocus>×</button></form>
+      </header>
+      <div id="scene-content"></div>
+    </div>
+  </dialog>
+  <dialog class="city-tour" id="city-tour" aria-labelledby="tour-title">
+    <div class="tour-shell">
+      <header class="tour-head">
+        <h2 id="tour-title">北京 city tour</h2>
+        <div class="tour-head-actions">
+          <button type="button" class="tour-back" hidden>回到街上</button>
+          <button type="button" class="tour-exit">累累嘟</button>
+        </div>
+      </header>
+      <div class="tour-view"></div>
+    </div>
+  </dialog>
+  <dialog class="hotpot meal-picker" id="meal-picker" aria-labelledby="meal-title">
+    <div class="hotpot-shell">
+      <header class="hotpot-head">
+        <h2 id="meal-title">出去吃顿好的</h2>
+        <form method="dialog"><button class="hotpot-close" type="submit">回出租屋</button></form>
+      </header>
+      <div class="meal-choices">
+        <button type="button" data-open-hotpot>
+          <img src="art/hotpot-table.jpg" alt=""><span>火锅</span>
+        </button>
+        <button type="button" data-open-sushi>
+          <img src="art/sushi-table.jpg" alt=""><span>旋转寿司</span>
+        </button>
+        <button type="button" data-open-pizza><img src="art/pizza-table.jpg" alt=""><span>吃披萨</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="hotpot" id="hotpot" aria-labelledby="hotpot-title">
+    <div class="hotpot-shell">
+      <header class="hotpot-head">
+        <h2 id="hotpot-title">一起吃火锅</h2>
+        <form method="dialog"><button class="hotpot-close" type="submit">吃饱饱了</button></form>
+      </header>
+      <div class="hotpot-table">
+        <img src="art/hotpot-table.jpg" alt="从小羊的座位俯瞰餐桌，红袖子和小羊的碗在画面下方">
+        <button class="hotpot-target hotpot-bowl lamb-bowl" type="button" data-destination="lamb" aria-label="夹给小羊">
+          <span class="hotpot-bites" aria-hidden="true"></span><span class="hotpot-label">小羊的碗</span>
+        </button>
+        <button class="hotpot-target hotpot-pot" type="button" data-destination="pot" aria-label="火锅">
+          <span class="hotpot-pot-food" aria-hidden="true"></span>
+          <span class="hotpot-steam" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button class="hotpot-target hotpot-bowl boy-bowl" type="button" data-destination="boy" aria-label="夹给小羊的男朋友">
+          <span class="hotpot-bites" aria-hidden="true"></span><span class="hotpot-label">男朋友的碗</span>
+        </button>
+        <button class="hotpot-target hotpot-plate" type="button" hidden></button>
+      </div>
+      <p class="hotpot-message" role="status"></p>
+      <div class="hotpot-menu" role="group" aria-label="点菜"></div>
+      <p class="hotpot-orders"></p>
+      <button class="hotpot-replay" type="button" hidden>再吃一轮</button>
+    </div>
+  </dialog>
+
+  <dialog class="hotpot sushi" id="sushi" aria-labelledby="sushi-title">
+    <div class="hotpot-shell">
+      <header class="hotpot-head">
+        <h2 id="sushi-title">旋转寿司</h2>
+        <form method="dialog"><button class="hotpot-close" type="submit">吃饱饱了</button></form>
+      </header>
+      <section class="sushi-screen" aria-label="点餐大屏">
+        <h3>点餐</h3>
+        <div class="sushi-menu"></div>
+      </section>
+      <div class="sushi-table" hidden>
+        <img src="art/sushi-table.jpg" alt="小羊坐在转带前，男朋友的手在桌子右边">
+        <div class="sushi-belt"></div>
+      </div>
+      <p class="hotpot-message sushi-message" role="status"></p>
+      <button class="hotpot-replay sushi-again" type="button" hidden>再点一道</button>
+    </div>
+  </dialog>
+  <dialog class="hotpot pizza" id="pizza" aria-labelledby="pizza-title">
+    <div class="hotpot-shell">
+      <header class="hotpot-head">
+        <h2 id="pizza-title">切披萨</h2>
+        <form method="dialog"><button class="hotpot-close" type="submit">吃饱饱了</button></form>
+      </header>
+      <div class="pizza-board">
+        <img src="art/pizza-table.jpg" alt="桌上是一张圆披萨，两只小羊的手在桌边">
+        <canvas width="600" height="400" aria-hidden="true"></canvas>
+      </div>
+      <p class="hotpot-message pizza-message" role="status"></p>
+      <button class="hotpot-replay pizza-cut" type="button">切一刀</button>
+    </div>
+  </dialog>
+
+  <dialog class="sleep-dialog" id="sleep" aria-labelledby="sleep-title">
+    <div class="sleep-shell">
+      <header class="sleep-head">
+        <h2 id="sleep-title">在家睡觉觉</h2>
+        <form method="dialog"><button type="submit" class="sleep-close">回出租屋</button></form>
+      </header>
+      <div class="sleep-picture" data-phase="curtain">
+        <img class="sleep-art" src="art/sleep-bedroom.jpg" alt="小羊从床上看到亮着的床头灯、月光和两个人的被子">
+        <div class="sleep-quilt-layer" aria-hidden="true"><img class="sleep-quilt-art" src="art/sleep-bedroom.jpg" alt=""></div>
+        <div class="sleep-curtain-cloth" aria-hidden="true"></div>
+        <div class="sleep-shade" aria-hidden="true"></div>
+        <button type="button" class="sleep-curtain"><span>拉窗帘</span></button>
+        <button type="button" class="sleep-lamp" hidden><span>关灯</span></button>
+        <button type="button" class="sleep-quilt" hidden><span>拉被角</span></button>
+      </div>
+      <p class="sleep-hint" role="status">先拉上窗帘。</p>
+      <form class="sleep-asleep" method="dialog" hidden><button type="submit">睡着了</button></form>
+      <audio class="sleep-voice" src="audio/sleep-goodnight-quiet.wav" preload="auto"></audio>
+    </div>
+  </dialog>
+
+  <dialog class="temple-fair" id="temple-fair" aria-labelledby="fair-title">
+    <div class="fair-shell">
+      <header class="fair-head">
+        <h2 id="fair-title">一家三口逛庙会</h2>
+        <div class="fair-actions">
+          <button type="button" data-open-sugar aria-haspopup="dialog">跟妈妈做糖画</button>
+          <form method="dialog"><button type="submit">回小羊家</button></form>
+        </div>
+      </header>
+      <div class="fair-stage">
+        <canvas width="360" height="214" role="img" aria-label="红灯笼下的小羊、爸爸和妈妈"></canvas>
+        <div class="fair-lion-controls" hidden>
+          <button type="button" class="fair-lion" aria-label="碰碰小狮子的脑袋"></button>
+          <button type="button" class="fair-photo-take">拍张合照</button>
+        </div>
+        <figure class="fair-photo" hidden>
+          <img alt="小羊和爸爸妈妈的像素庙会合照">
+          <figcaption></figcaption>
+          <button type="button" class="fair-photo-close">收好合照</button>
+        </figure>
+      </div>
+      <div class="fair-ring-controls">
+        <div class="fair-aim-tools">
+          <label for="fair-aim">瞄准</label>
+          <input id="fair-aim" class="fair-aim" type="range" min="54" max="306" value="180" step="6">
+          <div class="fair-power"><meter min="0" max="1" value="0" aria-label="抛圈力度"></meter><span aria-hidden="true"></span></div>
+          <button type="button" class="fair-throw">抛圈</button>
+        </div>
+        <div class="fair-end-tools">
+          <button type="button" class="fair-retry" hidden>再套一次</button>
+          <button type="button" class="fair-next" hidden>去看舞狮</button>
+        </div>
+      </div>
+      <p class="fair-status" role="status"></p>
+      <p class="fair-tally"></p>
+    </div>
+  </dialog>
+
+  <dialog class="temple-fair sugar-stall" id="sugar-stall" aria-labelledby="sugar-title">
+    <div class="fair-shell">
+      <header class="fair-head">
+        <h2 id="sugar-title">跟妈妈做糖画</h2>
+        <form method="dialog"><button type="submit">回庙会</button></form>
+      </header>
+      <div class="fair-stage sugar-stage">
+        <canvas width="360" height="214" role="img" aria-label="小羊和妈妈在糖画摊，桌上有画糖画的轮廓"></canvas>
+      </div>
+      <div class="sugar-tools">
+        <div role="group" aria-label="糖画图案" class="sugar-shapes">
+          <button type="button" data-sugar-shape="lamb" aria-pressed="false">小羊</button>
+          <button type="button" data-sugar-shape="fish" aria-pressed="false">小鱼</button>
+          <button type="button" data-sugar-shape="flower" aria-pressed="false">小花</button>
+        </div>
+        <progress max="100" value="0" aria-label="浇糖进度"></progress>
+        <button type="button" class="sugar-pour">浇一小段</button>
+      </div>
+      <p class="fair-status sugar-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <template id="family">
+    <div class="scene-picture">
+      <img class="scene-art" src="art/family.webp" alt="挂着多幅画的客厅里，小羊剥开紫葡萄，把盛着葡萄肉的小碗递给妈妈，很爱吃葡萄皮。爸爸坐在旁边玩手机。">
+      <button class="family-dad" type="button" aria-label="小羊爸爸" aria-expanded="false" aria-controls="family-outing"></button>
+      <p class="scene-speech family-speech" role="status"></p>
+      <button class="grape-trigger" type="button"><span class="paper-button">剥葡萄</span></button>
+      <span class="grape-piece grape-flesh" aria-hidden="true" hidden></span>
+      <span class="grape-piece grape-skin" aria-hidden="true" hidden></span>
+    </div>
+    <p class="grape-result" role="status"></p>
+    <div class="weekend-choices family-outing" id="family-outing" aria-label="逛庙会" role="group" hidden>
+      <button class="paper-button" type="button" data-temple-choice="yes">好呀好呀</button>
+      <button class="paper-button" type="button" data-temple-choice="later">我再想想</button>
+    </div>
+  </template>
+  <template id="rental">
+    <div class="scene-picture">
+      <img class="scene-art" src="art/rental.webp" alt="小羊的男朋友在北京朝阳的出租屋里写信，窗外是城市住宅楼">
+      <button class="rental-person" type="button" aria-expanded="false" aria-controls="weekend-options"><span class="paper-button">小羊的男朋友</span></button>
+      <p class="scene-speech rental-speech" role="status"></p>
+    </div>
+    <div class="weekend-options" id="weekend-options" hidden>
+      <div class="weekend-choices" role="group" aria-label="周末活动">
+        <button class="paper-button" type="button" data-open-tour aria-haspopup="dialog">北京city tour</button>
+        <button class="paper-button" type="button" data-open-meals aria-haspopup="dialog">出去吃顿好的</button>
+        <button class="paper-button" type="button" data-open-sleep aria-haspopup="dialog">在家睡觉觉</button>
+      </div>
+      <p class="weekend-choice" role="status"></p>
+    </div>
+    <button class="rental-letter paper-button" type="button"><span class="envelope" aria-hidden="true"></span>小羊收</button>
+  </template>
+  <template id="jingzhou">
+    <div class="scene-picture">
+      <img class="scene-art" src="art/jingzhou.webp" alt="荆州家里的院子里，妈妈穿着浅紫色针织衫在玩手机，姥姥坐在旁边晒太阳">
+      <button class="courtyard-person courtyard-mom" type="button" data-relative="妈妈" aria-label="妈妈" aria-pressed="false"></button>
+      <button class="courtyard-person courtyard-grandma" type="button" data-relative="姥姥" aria-label="姥姥" aria-pressed="false"></button>
+      <p class="scene-speech courtyard-speech" role="status"></p>
+      <button class="prop cat" aria-label="摸摸牛牛" aria-pressed="false">
+        <img src="art/cat.webp" data-alternate="art/cat-belly.webp" alt="">
+        <span>牛牛</span>
+      </button>
+    </div>
+    <p class="courtyard-name" aria-live="polite"></p>
+  </template>
+  <template id="letter">
+    <div class="letter-paper">
+      <span class="letter-heart" aria-hidden="true">♥</span>
+      <p>小羊，我给你做了一个周末。</p>
+    </div>
+  </template>
+</body>
+</html>
