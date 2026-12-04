@@ -136,7 +136,7 @@
 @media (max-width: 560px) {
   .cover .title-row h1 { font-size: clamp(27px, 8.4vw, 34px); }
   .subpage-heading .title-row h1 { font-size: clamp(24px, 6vw, 34px); }
-  .music-toggle { min-width: 40px; height: 40px; padding: 0; }
+  .music-toggle { min-width: 44px; height: 44px; padding: 0; }
   .music-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .home-nav { min-height: auto; padding: 6px 8px; font-size: 14px; }
 }

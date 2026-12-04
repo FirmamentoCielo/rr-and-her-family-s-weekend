@@ -43,4 +43,12 @@
 }
 .fair-photo img { width:100%; display:block; image-rendering:pixelated; max-height:220px; object-fit:contain; }
 .fair-photo figcaption { margin:7px 0; font-size:14px; }
+@media (max-width: 520px) {
+  .temple-fair button { min-height: 44px; }
+  .fair-aim-tools { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .fair-aim { width: 100%; min-height: 44px; margin: 0; }
+  .fair-power { width: 100%; }
+  .fair-photo { max-height: calc(100% - 10px); overflow: auto; }
+  .fair-photo img { max-height: 19vw; }
+}
 

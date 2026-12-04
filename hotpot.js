@@ -85,7 +85,7 @@
     }
     game.phase = "raw";
     const shared = game.orders[0] === game.orders[1] ? "两个人点了一样的，各有一份。 " : "";
-    show(shared + cooks[0] + "先给小羊煮。点菜盘或把菜拖进锅里。");
+    show(shared + cooks[0] + "先给小羊煮。点一下菜盘就能下锅，也可以把菜拖进锅里。");
     plate.focus();
   }
 

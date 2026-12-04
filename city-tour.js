@@ -9,9 +9,16 @@
   const position = { x: 177, y: 127 };
   const partner = { x: 158, y: 137 };
   const held = new Set();
+  const touchDirections = new Map();
+  const touchControls = matchMedia("(any-pointer: coarse)");
   const stamps = new Set();
   const directions = { w: [0,-1], a: [-1,0], s: [0,1], d: [1,0] };
   const arrowKeys = { ArrowUp: "w", ArrowLeft: "a", ArrowDown: "s", ArrowRight: "d" };
+  const directionPad = '<div class="tour-dpad" role="group" aria-label="散步方向">' +
+    '<button type="button" data-walk="w" aria-label="向上走">↑</button>' +
+    '<button type="button" data-walk="a" aria-label="向左走">←</button>' +
+    '<button type="button" data-walk="s" aria-label="向下走">↓</button>' +
+    '<button type="button" data-walk="d" aria-label="向右走">→</button></div>';
   const highlights = {
     palace: [["太和殿", 173], ["屋檐小兽", 260], ["御花园", 94]],
   };
@@ -65,17 +72,27 @@
     if (output.textContent !== message) output.textContent = message;
   }
 
+  function clearMovement() {
+    held.clear();
+    touchDirections.clear();
+  }
+
+  function mapGuide() {
+    if (touchControls.matches) return nearby ? "到门口啦，点按钮进去。" : "按住方向键散步，走近地点就能进去。";
+    return nearby ? "到门口啦，按 E 或点按钮进去" : "WASD 控制小羊，走近地点后按 E 进入";
+  }
+
   function showMap() {
     stopRound();
-    held.clear();
+    clearMovement();
     screen = "map";
     state = null;
     nearby = null;
     title.textContent = "北京 city tour";
     back.hidden = true;
     view.innerHTML = '<div class="tour-map-frame"><canvas role="img" aria-label="斜俯瞰像素北京地图，两只小羊在街上散步"></canvas><div class="tour-place-labels"></div></div>' +
-      '<div class="tour-map-tools"><div class="tour-map-status"><p class="tour-guide" role="status">WASD 控制小羊，走近地点后按 E 进入</p><button type="button" class="tour-enter" hidden></button></div>' +
-      '</div>';
+      '<div class="tour-map-tools">' + directionPad + '<div class="tour-map-status"><p class="tour-guide" role="status">' +
+      mapGuide() + '</p><button type="button" class="tour-enter" hidden></button></div></div>';
     setCanvas();
     const labels = view.querySelector(".tour-place-labels");
     for (const location of art.locations) {
@@ -97,7 +114,8 @@
   function movement() {
     let dx = 0;
     let dy = 0;
-    for (const key of held) {
+    const activeDirections = touchDirections.size ? new Set([...held, ...touchDirections.values()]) : held;
+    for (const key of activeDirections) {
       dx += directions[key][0];
       dy += directions[key][1];
     }
@@ -125,7 +143,7 @@
       const button = view.querySelector(".tour-enter");
       button.hidden = !closest;
       button.textContent = closest ? "进入" + closest.name : "";
-      view.querySelector(".tour-guide").textContent = closest ? "到门口啦，按 E 或点按钮进去" : "WASD 控制小羊，走近地点后按 E 进入";
+      view.querySelector(".tour-guide").textContent = mapGuide();
     }
   }
 
@@ -140,7 +158,8 @@
       sunlit: false, photoTaken: false,
     };
     view.innerHTML = stationTemplate(
-      '<div class="tour-palette"><button type="button" class="park-interact" hidden></button></div>' +
+      '<div class="park-walk-tools">' + directionPad +
+      '<div class="tour-palette"><button type="button" class="park-interact" hidden></button></div></div>' +
       '<figure class="park-photo" hidden><img alt="野餐垫上两只小羊的像素合照"><figcaption>朝阳公园 · 周末合照</figcaption>' +
       '<button type="button" class="park-photo-close">收好照片</button></figure>');
     view.querySelector(".tour-map-frame").append(view.querySelector(".park-photo"));
@@ -148,7 +167,19 @@
       '<span class="park-landmark park-lake-label">湖边</span><span class="park-landmark park-sun-label">晒太阳</span>' +
       '<span class="park-landmark park-picnic-label">野餐垫</span>' +
       '<button type="button" class="park-water" aria-label="点一下湖面" hidden><span>点湖面</span></button>';
-    status("WASD 在公园散步，靠近湖边或野餐垫后按 E。");
+    status(touchControls.matches ? "按住方向键散步，走近湖边或野餐垫就能互动。" : "WASD 在公园散步，靠近湖边或野餐垫后按 E。");
+  }
+
+  function movePark(dx, dy) {
+    state.x = Math.max(18, Math.min(342, state.x + dx));
+    state.y = Math.max(153, Math.min(art.height-10, state.y + dy));
+    if (dx) state.facing = Math.sign(dx);
+  }
+
+  function stepInDirection(key) {
+    const [dx, dy] = directions[key];
+    if (screen === "map") move(dx * 5, dy * 5);
+    else if (screen === "park" && view.querySelector(".park-photo").hidden) movePark(dx * 5, dy * 5);
   }
 
   function updatePark(delta, time) {
@@ -157,9 +188,7 @@
     const moving = Boolean(dx || dy);
     if (moving) {
       const speed = 69 * delta / Math.hypot(dx, dy);
-      state.x = Math.max(18, Math.min(342, state.x + dx * speed));
-      state.y = Math.max(153, Math.min(art.height-10, state.y + dy * speed));
-      if (dx) state.facing = Math.sign(dx);
+      movePark(dx * speed, dy * speed);
     }
 
     const sun = parkSun.some(([x, y]) => Math.hypot(state.x-x, state.y-y) < 24);
@@ -225,7 +254,7 @@
       state.matStarted = performance.now();
       status("小羊把垫子铺开，拍拍旁边的位置，叫小羊的男朋友过来坐。");
     } else if (action === "photo") {
-      held.clear();
+      clearMovement();
       const photo = view.querySelector(".park-photo");
       const snapshot = document.createElement("canvas");
       snapshot.width = 142;
@@ -235,6 +264,7 @@
       photo.querySelector("img").src = source;
       window.saveWeekendPhoto?.("park", source);
       photo.hidden = false;
+      view.querySelector(".park-walk-tools").inert = true;
       photo.querySelector("button").focus();
       state.photoTaken = true;
       if (state.sunlit) stamp();
@@ -245,7 +275,7 @@
   function enter(location) {
     if (!location) return;
     stopRound();
-    held.clear();
+    clearMovement();
     screen = location.id;
     state = { seen: new Set() };
     title.textContent = location.name;
@@ -572,7 +602,7 @@
 
   function closeTour() {
     if (!tour.open || tour.dataset.closing) return;
-    held.clear();
+    clearMovement();
     stopRound();
     tour.dataset.closing = "true";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -608,14 +638,30 @@
   });
   tour.addEventListener("close", () => {
     cancelAnimationFrame(animation);
-    held.clear();
+    clearMovement();
     stopRound();
   });
-  window.addEventListener("blur", () => held.clear());
+  window.addEventListener("blur", clearMovement);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearMovement();
+  });
+
+  view.addEventListener("pointerdown", (event) => {
+    const button = event.target.closest("[data-walk]");
+    if (!button || event.button !== 0 || tour.dataset.closing) return;
+    const key = button.dataset.walk;
+    button.setPointerCapture(event.pointerId);
+    touchDirections.set(event.pointerId, key);
+    stepInDirection(key);
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    view.addEventListener(type, (event) => touchDirections.delete(event.pointerId));
+  }
 
   view.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button || tour.dataset.closing) return;
+    if (button.dataset.walk && event.detail === 0) stepInDirection(button.dataset.walk);
     if (button.matches(".tour-enter")) enter(nearby);
     if (button.matches("[data-stop]")) visitStop(button);
     if (button.matches(".park-interact")) parkAction(button.dataset.parkAction);
@@ -629,6 +675,7 @@
     }
     if (button.matches(".park-photo-close")) {
       view.querySelector(".park-photo").hidden = true;
+      view.querySelector(".park-walk-tools").inert = false;
       view.querySelector(".park-interact").focus();
       status("把今天的阳光也一起收好啦。");
     }

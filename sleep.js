@@ -33,7 +33,7 @@
 
   curtain.addEventListener("click", () => {
     if (room.dataset.phase !== "curtain") return;
-    show("quilt", "拉一下被角。", quilt);
+    show("quilt", "点一下被角，或者把被角往上拉。", quilt);
   });
 
   function pullQuilt() {
