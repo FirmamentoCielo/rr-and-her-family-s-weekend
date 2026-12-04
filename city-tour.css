@@ -245,6 +245,9 @@
   .tour-dpad {
     display: grid;
     grid-template-columns: repeat(3, 44px);
+    grid-template-areas:
+      ". up ."
+      "left down right";
     gap: 5px;
     flex: none;
   }
@@ -259,8 +262,10 @@
     -webkit-touch-callout: none;
   }
   .city-tour .tour-dpad button:active { background: #7e5970; }
-  .tour-dpad [data-walk="w"] { grid-column: 2; }
-  .tour-dpad [data-walk="a"] { grid-column: 1; grid-row: 2; }
+  .tour-dpad [data-walk="w"] { grid-area: up; }
+  .tour-dpad [data-walk="a"] { grid-area: left; }
+  .tour-dpad [data-walk="s"] { grid-area: down; }
+  .tour-dpad [data-walk="d"] { grid-area: right; }
   .park-walk-tools { display: flex; align-items: center; gap: 8px; }
   .park-walk-tools .tour-palette { flex: 1; }
   .park-interact::after { content: none; }
