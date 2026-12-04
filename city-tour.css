@@ -244,30 +244,37 @@
 @media (any-pointer: coarse) {
   .tour-dpad {
     display: grid;
-    grid-template-columns: repeat(3, 44px);
+    grid-template-columns: repeat(3, 52px);
     grid-template-areas:
       ". up ."
       "left down right";
-    gap: 5px;
+    gap: 7px;
     flex: none;
   }
   .city-tour .tour-dpad button {
+    display: grid;
+    place-items: center;
     padding: 0;
-    min-height: 44px;
-    background: #524057;
-    color: #fff0cd;
-    font-size: 24px;
+    min-height: 46px;
+    border: 1px solid #d3a77c;
+    border-bottom: 4px solid #ae7655;
+    border-radius: 8px;
+    background: #fff0cd;
+    color: #573b45;
+    box-shadow: 0 2px 4px #241b2780;
+    font: 800 25px/1 system-ui, sans-serif;
     touch-action: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
-  .city-tour .tour-dpad button:active { background: #7e5970; }
+  .city-tour .tour-dpad button:active { background: #ffdb9a; transform: translateY(2px); }
   .tour-dpad [data-walk="w"] { grid-area: up; }
   .tour-dpad [data-walk="a"] { grid-area: left; }
   .tour-dpad [data-walk="s"] { grid-area: down; }
   .tour-dpad [data-walk="d"] { grid-area: right; }
-  .park-walk-tools { display: flex; align-items: center; gap: 8px; }
-  .park-walk-tools .tour-palette { flex: 1; }
+  .park-walk-tools { display: flex; gap: 8px; }
+  .tour-map-tools, .park-walk-tools { flex-direction: column; align-items: center; }
+  .tour-map-status { align-items: center; text-align: center; }
   .park-interact::after { content: none; }
 }
 @media (max-width: 520px) {
