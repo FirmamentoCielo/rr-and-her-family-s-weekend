@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="sleep.css">
   <link rel="stylesheet" href="temple-fair.css?v=photo-preview">
   <link rel="stylesheet" href="sugar.css">
-  <link rel="stylesheet" href="team.css?v=photo-preview">
+  <link rel="stylesheet" href="team.css?v=lighter-media">
   <link rel="stylesheet" href="dongbei-pie.css">
   <link rel="stylesheet" href="dongbei-dumplings.css?v=illustrated">
   <link rel="stylesheet" href="dongbei-outdoors.css?v=snow-and-fish">
@@ -27,10 +27,10 @@
   <script defer src="sleep.js?v=on-demand"></script>
   <script defer src="temple-fair.js?v=photo-preview"></script>
   <script defer src="sugar.js"></script>
-  <script defer src="team.js?v=fast-cover"></script>
+  <script defer src="team.js?v=lighter-media"></script>
 </head>
 <body>
-  <audio id="weekend-bgm" src="audio/carefree.ogg" preload="none" loop></audio>
+  <audio id="weekend-bgm" src="audio/carefree-web.mp3" preload="none" loop></audio>
   <main class="storybook" id="home">
     <header class="cover">
       <div class="flourish" aria-hidden="true">♥</div>
@@ -46,7 +46,10 @@
         <a href="#photos">Photos</a>
       </nav>
       <section class="atlas" aria-label="周末地图">
-        <img class="map-art" src="art/map-snow-world.webp" fetchpriority="high" alt="地图上，一条铁轨连起北京和荆州，右下角的雪地小路通向冰雕和松林。">
+        <img class="map-art" src="art/map-snow-cover-1536.webp"
+             srcset="art/map-snow-cover-560.webp 560w, art/map-snow-cover-900.webp 900w, art/map-snow-cover-1200.webp 1200w, art/map-snow-cover-1536.webp 1536w"
+             sizes="(max-width: 650px) calc(100vw - 30px), (max-width: 1059px) calc(100vw - 62px), min(1106px, calc(100vw - clamp(144px, 11vw, 168px) * 2 - clamp(16px, 1.7vw, 28px) * 2 - 28px))"
+             width="1536" height="1024" fetchpriority="high" alt="地图上，一条铁轨连起北京和荆州，右下角的雪地小路通向冰雕和松林。">
         <button class="place family" data-scene="family" aria-haspopup="dialog">
           <span class="window-light" aria-hidden="true"></span><span class="place-name">小羊家</span>
         </button>

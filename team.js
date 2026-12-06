@@ -118,7 +118,7 @@
       updateMusic();
     }
   }
-  // Browsers may require an interaction before playing audible media.
+  // Start the soundtrack after the site's first interaction so it won't compete with the cover.
   document.addEventListener("click",retryMusic);
   document.addEventListener("keydown",retryMusic);
   const scenes=new MutationObserver(updateMusic);
@@ -126,9 +126,5 @@
   scenes.observe(tour,{attributeFilter:["open"]});
   scenes.observe(tourTitle,{childList:true,subtree:true});
   updateMusic();
-  home.querySelector(".map-art").decode().catch(()=>{}).then(()=>{
-    musicReady=true;
-    updateMusic();
-  });
 })();
 
