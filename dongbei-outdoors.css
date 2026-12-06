@@ -1,0 +1,141 @@
+.winter-mom {
+  position: absolute;
+  inset: 24% 5% 17% 70%;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+}
+.winter-mom:hover { background: #fff6dc20; }
+.winter-invitation { position: relative; text-align: center; }
+.winter-mom-speech {
+  position: relative;
+  width: fit-content;
+  margin: 10px 6% 5px auto;
+  padding: 7px 12px;
+  border: 1px solid #bc916e;
+  border-radius: 13px;
+  background: var(--paper);
+}
+.winter-mom-speech::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 20%;
+  width: 8px;
+  height: 8px;
+  border: solid #bc916e;
+  border-width: 1px 0 0 1px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.winter-outing-answers[hidden],
+.fishing-meters[hidden] { display: none; }
+.winter-home { flex: 0 0 auto; min-height: 44px; }
+.winter-menu { margin-block: 13px 4px; }
+.winter-game { text-align: center; }
+.winter-canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.winter-photo-stage,
+.winter-ice-stage {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 13px;
+  background: #d8e5ed;
+}
+.winter-status { min-height: 1.5em; margin: 8px 0 0; line-height: 1.5; }
+.winter-fishing .winter-status { min-height: 3em; }
+.snow-workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.snow-workbench, .snow-options { min-width: 0; }
+.snow-workshop .snow-canvas { aspect-ratio: 560 / 465; }
+.snow-steps { display: flex; gap: 4px; }
+.snow-steps button {
+  flex: 1;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 1px solid #c3a68c;
+  border-radius: 8px;
+  background: #fff9ee;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(12px, 2.6vw, 15px);
+  cursor: pointer;
+}
+.snow-steps button[aria-pressed="true"] { background: #f2dbbd; border-color: #9d654f; }
+.winter-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 9px;
+}
+.winter-build fieldset {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 6px 6px;
+  border: 1px solid #ddc9aa;
+  border-radius: 10px;
+  background: #fff9ed;
+}
+.winter-build fieldset[hidden] { display: none; }
+.winter-build legend { padding-inline: 5px; text-align: left; }
+.winter-build label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 2px 1px 4px;
+  border: 1px solid #cedade;
+  border-radius: 7px;
+  background: #f0f5f6;
+  font-size: 12px;
+  cursor: pointer;
+}
+.winter-build label:has(:checked) { border-color: #985648; background: #f8e9da; box-shadow: inset 0 0 0 1px #985648; }
+.winter-build label:has(:focus-visible) { outline: 2px solid #4a6f75; outline-offset: 2px; }
+.winter-build input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.winter-build canvas { display: block; width: 100%; max-width: 83px; }
+.snow-options .winter-album { font-size: 14px; }
+.winter-game button:disabled { opacity: .54; cursor: default; }
+.winter-album { align-self: center; padding: 8px; color: #713e2d; }
+.winter-steer, .fishing-reel { touch-action: none; user-select: none; }
+.winter-steer { min-width: 52px; }
+.sled-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: center;
+  gap: 5px 8px;
+  width: fit-content;
+  margin: 8px auto 0;
+}
+.sled-boost { grid-column: 2; }
+.winter-steer[data-steer="-1"] { grid-column: 1; }
+.winter-steer.is-held { background: #f0d5b4; box-shadow: inset 0 2px 4px #79513e40; }
+.winter-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 12px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.winter-readout label { display: flex; align-items: center; gap: 6px; }
+.winter-readout :is(progress, meter) { width: clamp(65px, 19vw, 145px); accent-color: #547d84; }
+@media (max-height: 520px) {
+  .winter-photo-stage, .winter-ice-stage { width: min(100%, 72svh); }
+  .winter-build { font-size: 13px; }
+}
+@media (max-width: 620px) {
+  .snow-workshop { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .snow-workshop .winter-photo-stage { width: min(100%, 49svh, 390px); }
+  .snow-workshop .dongbei-actions { margin-top: 5px; gap: 5px; }
+  .snow-workshop .winter-status { margin-top: 5px; }
+}

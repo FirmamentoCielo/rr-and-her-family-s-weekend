@@ -27,6 +27,7 @@
     clearTimeout(settling);
     dragStart = null;
     room.style.removeProperty("--quilt-scale");
+    voice.preload = "auto";
     dialog.showModal();
     show("curtain", "先拉上窗帘。", curtain);
   });

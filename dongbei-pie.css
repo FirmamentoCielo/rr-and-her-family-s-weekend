@@ -1,0 +1,151 @@
+.pie-worktop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(162px, calc(100svh - 185px), 356px);
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #c9976e;
+}
+
+.pie-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.pie-dough,
+.pie-seam,
+.pie-pan {
+  position: absolute;
+  height: min(69%, calc(100cqw - 50px));
+  max-width: 90%;
+  aspect-ratio: 1;
+}
+
+.pie-dough {
+  --toast: 0;
+  --puff: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #baa17b;
+  border-radius: 49% 48% 49% 47%;
+  background:
+    repeating-radial-gradient(ellipse at 36% 30%, #fffbe52e, #ac865614 3px, transparent 5px),
+    radial-gradient(ellipse at 38% 30%, #fff7de, #ecdbb8 72%, #c9ad82);
+  box-shadow: 0 4px 9px #623d2d52, inset 0 0 12px #b7955c78;
+  transition: height .24s, box-shadow .24s;
+}
+
+.pie-filling {
+  display: none;
+  width: 51%;
+  aspect-ratio: 1.1;
+  border-radius: 46% 54% 48% 42%;
+  background:
+    radial-gradient(ellipse at 30% 35%, #fff2b5a8, transparent 43%),
+    repeating-linear-gradient(28deg, #8f793b85 0 1px, #f4dfa37d 2px 4px, transparent 5px 8px),
+    repeating-linear-gradient(146deg, #d9bb76 0 5px, #edce84 6px 8px, #b59648 9px 12px);
+  box-shadow: inset 0 0 13px #8062346e, 0 2px 5px #8c6b4a60;
+}
+
+.pie-game[data-phase="seal"] .pie-filling { display: block; }
+.pie-game[data-phase="press"] .pie-dough {
+  height: 51%;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: repeating-conic-gradient(from 13deg, #ddc29d 0deg, #fff0ca 25deg, #e0c8a0 45deg);
+  box-shadow: 0 5px 10px #623d2d70, inset 0 0 28px #b99461aa;
+}
+.pie-game[data-phase="flat"] .pie-dough { height: 74%; }
+
+.pie-seam { touch-action: none; }
+.pie-seam[hidden] { display: none; }
+.pie-segment {
+  position: absolute;
+  left: calc(50% + sin(var(--angle)) * 48%);
+  top: calc(50% - cos(var(--angle)) * 48%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}
+.pie-segment::before {
+  content: "";
+  display: block;
+  width: 29px;
+  height: 15px;
+  margin: auto;
+  border: 2px dashed #895537;
+  border-radius: 62% 62% 39% 39%;
+  background: #fff3c4cc;
+  pointer-events: none;
+}
+.pie-segment[aria-pressed="true"]::before {
+  border: 1px solid #a96846;
+  background: linear-gradient(145deg, #f7dbab 28%, #ad774ee8 50%, #f3cea0 70%);
+  box-shadow: 0 1px 3px #724d33ac;
+}
+
+.pie-pan {
+  display: none;
+  height: 88%;
+  border: 6px solid #433831;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #7b6b59, #3f3831 80%);
+  box-shadow: inset 0 0 0 3px #a0937a, 0 5px 12px #311e18a8;
+}
+.pie-pan::after {
+  content: "";
+  position: absolute;
+  top: 71%;
+  left: 88%;
+  width: 57%;
+  height: 12%;
+  border-radius: 5px 45% 45% 5px;
+  background: linear-gradient(#665247, #362a23 78%);
+  transform: rotate(31deg);
+  transform-origin: left center;
+}
+.pie-game[data-phase="cook"] .pie-pan { display: block; }
+.pie-game[data-phase="cook"] .pie-dough {
+  height: 59%;
+  scale: calc(1 + .035 * var(--puff));
+  box-shadow:
+    0 4px 9px #24180ca3,
+    inset 0 0 12px #ac804b86,
+    inset 0 0 0 calc(1px + 5px * var(--puff)) #d2a66c;
+}
+.pie-game[data-phase="cook"] .pie-dough::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--toast);
+  background:
+    radial-gradient(ellipse at 32% 36%, #9e4e27e0 0 4%, #b76e3c63 8%, transparent 15%),
+    radial-gradient(ellipse at 68% 30%, #b46935ee 0 4%, #c77e4a68 8%, transparent 14%),
+    radial-gradient(ellipse at 63% 68%, #a35c35db 0 7%, #bd7b4669 13%, transparent 21%),
+    radial-gradient(ellipse at 31% 74%, #a66136c4 0 4%, transparent 12%),
+    radial-gradient(ellipse at 44% 40%, #f5d18e, #d49753 83%);
+}
+
+.pie-step { margin: 0 0 4px; color: #91442e; font-weight: 700; }
+.pie-instructions .dongbei-actions:has(button[hidden]) { margin: 0; }
+.pie-action { min-width: 9em; }
+
+@media (max-height: 480px) {
+  .pie-worktop { height: clamp(145px, calc(100svh - 212px), 260px); }
+  .pie-seam,
+  .pie-game:is([data-phase="fill"], [data-phase="seal"]) .pie-dough { height: min(79%, calc(100cqw - 50px)); }
+  .pie-instructions { margin-top: 7px; padding: 6px 8px; }
+  .pie-instructions .dongbei-actions { margin-top: 6px; }
+}

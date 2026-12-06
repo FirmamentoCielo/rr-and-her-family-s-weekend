@@ -159,10 +159,7 @@
     };
     view.innerHTML = stationTemplate(
       '<div class="park-walk-tools">' + directionPad +
-      '<div class="tour-palette"><button type="button" class="park-interact" hidden></button></div></div>' +
-      '<figure class="park-photo" hidden><img alt="野餐垫上两只小羊的像素合照"><figcaption>朝阳公园 · 周末合照</figcaption>' +
-      '<button type="button" class="park-photo-close">收好照片</button></figure>');
-    view.querySelector(".tour-map-frame").append(view.querySelector(".park-photo"));
+      '<div class="tour-palette"><button type="button" class="park-interact" hidden></button></div></div>');
     view.querySelector(".tour-targets").innerHTML =
       '<span class="park-landmark park-lake-label">湖边</span><span class="park-landmark park-sun-label">晒太阳</span>' +
       '<span class="park-landmark park-picnic-label">野餐垫</span>' +
@@ -179,12 +176,11 @@
   function stepInDirection(key) {
     const [dx, dy] = directions[key];
     if (screen === "map") move(dx * 5, dy * 5);
-    else if (screen === "park" && view.querySelector(".park-photo").hidden) movePark(dx * 5, dy * 5);
+    else if (screen === "park" && !state.photoOpen) movePark(dx * 5, dy * 5);
   }
 
   function updatePark(delta, time) {
-    const photoOpen = !view.querySelector(".park-photo").hidden;
-    const [dx, dy] = photoOpen ? [0, 0] : movement();
+    const [dx, dy] = state.photoOpen ? [0, 0] : movement();
     const moving = Boolean(dx || dy);
     if (moving) {
       const speed = 69 * delta / Math.hypot(dx, dy);
@@ -255,19 +251,23 @@
       status("小羊把垫子铺开，拍拍旁边的位置，叫小羊的男朋友过来坐。");
     } else if (action === "photo") {
       clearMovement();
-      const photo = view.querySelector(".park-photo");
       const snapshot = document.createElement("canvas");
       snapshot.width = 142;
       snapshot.height = 76;
       snapshot.getContext("2d").drawImage(canvas, 185, 126, 142, 76, 0, 0, 142, 76);
       const source = snapshot.toDataURL();
-      photo.querySelector("img").src = source;
-      window.saveWeekendPhoto?.("park", source);
-      photo.hidden = false;
-      view.querySelector(".park-walk-tools").inert = true;
-      photo.querySelector("button").focus();
-      state.photoTaken = true;
-      if (state.sunlit) stamp();
+      state.photoOpen = true;
+      window.previewWeekendPhoto("park", source, {
+        onSave() {
+          state.photoTaken = true;
+          if (state.sunlit) stamp();
+          status("把今天的阳光也一起收好啦。");
+        },
+        onClose() {
+          state.photoOpen = false;
+          view.querySelector(".park-interact").focus();
+        },
+      });
     }
   }
 
@@ -673,12 +673,6 @@
       state.ducksSeen = false;
       status("水纹慢慢荡开，鸭子们游过来啦。");
     }
-    if (button.matches(".park-photo-close")) {
-      view.querySelector(".park-photo").hidden = true;
-      view.querySelector(".park-walk-tools").inert = false;
-      view.querySelector(".park-interact").focus();
-      status("把今天的阳光也一起收好啦。");
-    }
     if (button.matches("[data-exhibit]")) {
       for (const exhibit of view.querySelectorAll("[data-exhibit]")) {
         exhibit.setAttribute("aria-pressed", String(exhibit === button));
@@ -711,7 +705,7 @@
   document.addEventListener("keydown", (event) => {
     if (!tour.open || tour.dataset.closing || event.altKey || event.ctrlKey || event.metaKey) return;
     const key = arrowKeys[event.key] ?? event.key.toLowerCase();
-    if (screen === "park" && !view.querySelector(".park-photo").hidden) return;
+    if (screen === "park" && state.photoOpen) return;
     if ((screen === "map" || screen === "park") && directions[key]) {
       event.preventDefault();
       held.add(key);

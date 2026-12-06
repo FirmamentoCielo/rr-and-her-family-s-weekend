@@ -1,0 +1,104 @@
+.dumpling-grandma {
+  position: absolute;
+  inset: 16% 9% 15% 53%;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+}
+.dumpling-pot-speech {
+  position: absolute;
+  z-index: 1;
+  inset: 2% 6% auto auto;
+  width: max-content;
+  max-width: 81%;
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid #bc916e;
+  border-radius: 13px;
+  background: var(--paper);
+  font-size: clamp(12px, 2.8vw, 17px);
+  line-height: 1.45;
+  animation: arrive .22s ease both;
+}
+.dumpling-pot-speech strong { margin-right: .3em; color: #91442e; }
+.dumpling-pot-speech::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 68%;
+  width: 7px;
+  height: 7px;
+  border: solid #bc916e;
+  border-width: 0 1px 1px 0;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.dumpling-game {
+  padding: 10px;
+  border: 1px solid #ca9d78;
+  border-radius: 13px;
+  background:
+    repeating-linear-gradient(3deg, transparent 0 4px, #9a673b1f 7px, transparent 14px 21px),
+    #e5c19e;
+}
+.dumpling-clue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 700;
+  color: #713e2d;
+}
+.dumpling-plate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px 4px;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  padding: clamp(12px, 4vw, 28px);
+  border: 2px solid #9f604a;
+  border-radius: 48% / 32%;
+  background: radial-gradient(ellipse, #fff9ed 47%, #e9d0b6 69%, #c38b77 71%, #f3decd 74%, #fff8e9 80%);
+  box-shadow: inset 0 0 0 4px #eed8ca, 0 4px 9px #75452861;
+}
+.dumpling-pick {
+  min-width: 0;
+  min-height: clamp(46px, 9vw, 74px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+}
+.dumpling-pick:disabled { visibility: hidden; }
+.dumpling-pick:hover .dumpling-shape,
+.dumpling-pick:focus-visible .dumpling-shape { filter: brightness(1.06) drop-shadow(0 2px 2px #6d442966); }
+.dumpling-shape {
+  display: block;
+  width: min(100%, 94px);
+  aspect-ratio: 9 / 8;
+  background-image: url("art/dongbei-dumplings.webp");
+  background-size: 400% 300%;
+  background-position: calc(var(--sprite-column) * 100% / 3) calc(var(--sprite-row) * 50%);
+  background-repeat: no-repeat;
+  clip-path: inset(0 3%);
+}
+.dumpling-clue .dumpling-shape { flex: 0 0 64px; }
+.dumpling-result {
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: var(--paper);
+  text-align: center;
+}
+@media (max-height: 520px) {
+  .dumpling-pot { max-width: 74svh; margin-inline: auto; }
+  .dumpling-clue-panel { padding-block: 4px; }
+  .dumpling-clue-panel .dongbei-actions { margin-top: 3px; }
+}

@@ -9,10 +9,11 @@
   const ringPanel = fair.querySelector(".fair-ring-controls");
   const lionPanel = fair.querySelector(".fair-lion-controls");
   const lionButton = fair.querySelector(".fair-lion");
-  const photo = fair.querySelector(".fair-photo");
   const status = fair.querySelector(".fair-status");
   const tally = fair.querySelector(".fair-tally");
-  const gong = new Audio("./audio/fair-gong.mp3"); // Q.K., Freesound 56240, CC0.
+  const gong = new Audio();
+  gong.preload = "none";
+  gong.src = "./audio/fair-gong.mp3"; // Q.K., Freesound 56240, CC0.
   gong.volume = .32;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const art = window.weekendPixelArt;
@@ -228,7 +229,6 @@
     aim.value=180;
     ringPanel.hidden=false;
     lionPanel.hidden=true;
-    photo.hidden=true;
     tally.hidden=false;
     sync("左右瞄准，按住「抛圈」蓄力。到金色区就松手。");
   }
@@ -241,6 +241,7 @@
 
   window.openTempleFair = (trigger) => {
     returnTo=trigger;
+    gong.preload="auto";
     resetRings();
     fair.showModal();
     aim.focus();
@@ -297,19 +298,14 @@
     game.blink=0;
     paint(performance.now());
     const source=canvas.toDataURL();
-    photo.querySelector("img").src=source;
-    window.saveWeekendPhoto?.("fair", source);
-    photo.hidden=false;
-    photo.querySelector("figcaption").textContent=game.won.size
-      ? "一家三口和今天套中的" + Array.from(game.won).join("、")
-      : "小羊和爸爸妈妈的庙会合照";
-    status.textContent="拍好啦，把这张合照收起来。";
-    fair.querySelector(".fair-photo-close").focus();
-  });
-  fair.querySelector(".fair-photo-close").addEventListener("click",()=>{
-    photo.hidden=true;
-    game.captured=false;
-    fair.querySelector(".fair-photo-take").focus();
+    window.previewWeekendPhoto("fair", source, {
+      title: game.won.size ? "一家三口和今天套中的" + Array.from(game.won).join("、") : "小羊和爸爸妈妈的庙会合照",
+      onSave() { status.textContent="合照已经存进 Photos 啦！"; },
+      onClose() {
+        game.captured=false;
+        fair.querySelector(".fair-photo-take").focus();
+      },
+    });
   });
   fair.addEventListener("close",()=>{
     cancelAnimationFrame(frame);

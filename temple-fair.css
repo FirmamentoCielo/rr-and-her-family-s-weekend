@@ -36,19 +36,10 @@
 }
 .temple-fair .fair-lion:hover { background:#ffce8716; }
 .fair-photo-take { position:absolute; right:3%; bottom:5%; pointer-events:auto; }
-.fair-photo {
-  position:absolute; inset:50% auto auto 50%; translate:-50% -50%; width:min(400px,86%);
-  margin:0; padding:9px; border-radius:8px; background:#fff0ce; color:#593844;
-  box-shadow:0 0 0 100vmax #342739a0; text-align:center;
-}
-.fair-photo img { width:100%; display:block; image-rendering:pixelated; max-height:220px; object-fit:contain; }
-.fair-photo figcaption { margin:7px 0; font-size:14px; }
 @media (max-width: 520px) {
   .temple-fair button { min-height: 44px; }
   .fair-aim-tools { display: grid; grid-template-columns: auto minmax(0, 1fr); }
   .fair-aim { width: 100%; min-height: 44px; margin: 0; }
   .fair-power { width: 100%; }
-  .fair-photo { max-height: calc(100% - 10px); overflow: auto; }
-  .fair-photo img { max-height: 19vw; }
 }
 

@@ -222,24 +222,6 @@
 .park-water span { padding: 4px 8px; border-radius: 5px; background: #fff0cd; }
 .city-tour .park-water:hover { background: #aed6bf50; }
 .park-interact::after { content: "  ·  E"; opacity: .65; }
-.park-photo {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: min(340px, 84%);
-  margin: 0;
-  box-shadow: 0 0 0 100vmax #312b3d96;
-  padding: 9px;
-  border-radius: 9px;
-  color: #50343d;
-  background: #fff0cd;
-  text-align: center;
-}
-.park-photo[hidden] { display: none; }
-.park-photo img { width: 100%; max-height: 160px; object-fit: contain; image-rendering: pixelated; display: block; }
-.park-photo figcaption { margin: 6px 0; font-size: 14px; }
 
 @media (any-pointer: coarse) {
   .tour-dpad {
@@ -278,7 +260,10 @@
   .park-interact::after { content: none; }
 }
 @media (max-width: 520px) {
-  .park-photo { max-height: calc(100% - 10px); overflow: auto; }
-  .park-photo img { max-height: 19vw; }
+}
+@media (any-pointer: coarse) and (max-height: 500px) {
+  .tour-map-frame { max-width: 67svh; margin-inline: auto; }
+  .tour-map-tools, .park-walk-tools { flex-direction: row; }
+  .tour-map-status { align-items: flex-start; text-align: start; }
 }
 

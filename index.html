@@ -5,26 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf1dd">
   <title>小羊一家的周末</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="city-tour.css?v=keyboard-pad">
+  <link rel="stylesheet" href="style.css?v=dongbei-family">
+  <link rel="stylesheet" href="city-tour.css?v=photo-preview">
   <link rel="stylesheet" href="hotpot.css">
   <link rel="stylesheet" href="sleep.css">
-  <link rel="stylesheet" href="temple-fair.css">
+  <link rel="stylesheet" href="temple-fair.css?v=photo-preview">
   <link rel="stylesheet" href="sugar.css">
-  <link rel="stylesheet" href="team.css">
-  <script defer src="weekend.js"></script>
-  <script defer src="photos.js"></script>
+  <link rel="stylesheet" href="team.css?v=photo-preview">
+  <link rel="stylesheet" href="dongbei-pie.css">
+  <link rel="stylesheet" href="dongbei-dumplings.css?v=illustrated">
+  <link rel="stylesheet" href="dongbei-outdoors.css?v=snow-and-fish">
+  <script defer src="dongbei-pie.js"></script>
+  <script defer src="dongbei-dumplings.js?v=illustrated"></script>
+  <script defer src="dongbei-outdoors.js?v=snow-and-fish"></script>
+  <script defer src="weekend.js?v=dongbei-outdoors"></script>
+  <script defer src="photos.js?v=photo-preview"></script>
   <script defer src="city-tour-art.js"></script>
-  <script defer src="city-tour.js"></script>
+  <script defer src="city-tour.js?v=photo-preview"></script>
   <script defer src="hotpot.js"></script>
-  <script defer src="meals.js"></script>
-  <script defer src="sleep.js"></script>
-  <script defer src="temple-fair.js"></script>
+  <script defer src="meals.js?v=dongbei-pie"></script>
+  <script defer src="sleep.js?v=on-demand"></script>
+  <script defer src="temple-fair.js?v=photo-preview"></script>
   <script defer src="sugar.js"></script>
-  <script defer src="team.js"></script>
+  <script defer src="team.js?v=fast-cover"></script>
 </head>
 <body>
-  <audio id="weekend-bgm" src="audio/carefree.ogg" preload="metadata" loop></audio>
+  <audio id="weekend-bgm" src="audio/carefree.ogg" preload="none" loop></audio>
   <main class="storybook" id="home">
     <header class="cover">
       <div class="flourish" aria-hidden="true">♥</div>
@@ -36,11 +42,11 @@
     </header>
     <div class="map-layout">
       <nav class="map-links" aria-label="周末栏目">
-        <a href="#team-members">Team Members</a>
+        <a href="#team-members">Family Members</a>
         <a href="#photos">Photos</a>
       </nav>
       <section class="atlas" aria-label="周末地图">
-        <img class="map-art" src="art/map-snow-world.webp" alt="地图上，一条铁轨连起北京和荆州，右下角的雪地小路通向冰雕和松林。">
+        <img class="map-art" src="art/map-snow-world.webp" fetchpriority="high" alt="地图上，一条铁轨连起北京和荆州，右下角的雪地小路通向冰雕和松林。">
         <button class="place family" data-scene="family" aria-haspopup="dialog">
           <span class="window-light" aria-hidden="true"></span><span class="place-name">小羊家</span>
         </button>
@@ -48,7 +54,7 @@
           <span class="window-light" aria-hidden="true"></span><span class="place-name">小羊的男朋友的出租屋</span>
         </button>
         <button class="place jingzhou" data-scene="jingzhou" aria-haspopup="dialog"><span class="place-name">小羊的男朋友的家</span></button>
-        <p class="snow-world place-name">那里看起来好冷呀 我们下次穿的多多的再去吧！</p>
+        <button class="snow-world place-name paper-button" type="button" data-scene="winter-check" aria-haspopup="dialog">那里看起来好冷呀 我们下次穿的多多的再去吧！</button>
       </section>
     </div>
   </main>
@@ -56,7 +62,7 @@
     <header class="subpage-heading">
       <div class="title-row">
         <a class="home-nav" href="#home">回到首页</a>
-        <h1 tabindex="-1">Team Members</h1>
+        <h1 tabindex="-1">Family Members</h1>
       </div>
       <p>点照片，看看背面写了什么。</p>
     </header>
@@ -64,7 +70,7 @@
       <button type="button" class="team-card" aria-label="小羊的爸爸，翻看简介" aria-pressed="false">
         <span class="team-card-inner">
           <span class="team-front">
-            <img src="art/team-dad.jpg" alt="">
+            <img src="art/team-dad.jpg" loading="lazy" alt="">
             <span class="team-name">小羊的爸爸</span>
           </span>
           <span class="team-back" aria-hidden="true">
@@ -76,7 +82,7 @@
       <button type="button" class="team-card" aria-label="小羊的妈妈，翻看简介" aria-pressed="false">
         <span class="team-card-inner">
           <span class="team-front">
-            <img src="art/team-mom.jpg" alt="">
+            <img src="art/team-mom.jpg" loading="lazy" alt="">
             <span class="team-name">小羊的妈妈</span>
           </span>
           <span class="team-back" aria-hidden="true">
@@ -88,7 +94,7 @@
       <button type="button" class="team-card" aria-label="小羊，翻看简介" aria-pressed="false">
         <span class="team-card-inner">
           <span class="team-front">
-            <img src="art/team-lamb.jpg" alt="">
+            <img src="art/team-lamb.jpg" loading="lazy" alt="">
             <span class="team-name">小羊</span>
           </span>
           <span class="team-back" aria-hidden="true">
@@ -97,10 +103,22 @@
           </span>
         </span>
       </button>
+      <button type="button" class="team-card" aria-label="小羊的姥姥，翻看简介" aria-pressed="false">
+        <span class="team-card-inner">
+          <span class="team-front">
+            <img src="art/team-lamb-grandma.jpg?v=short-hair" loading="lazy" alt="">
+            <span class="team-name">小羊的姥姥</span>
+          </span>
+          <span class="team-back" aria-hidden="true">
+            <span class="team-name">小羊的姥姥</span>
+            <span class="team-bio">掌握着世界上最美味的酸菜馅饼做法并且饱读诗书富有文化而且身体健康的羊</span>
+          </span>
+        </span>
+      </button>
       <button type="button" class="team-card" aria-label="小羊的男朋友，翻看简介" aria-pressed="false">
         <span class="team-card-inner">
           <span class="team-front">
-            <img src="art/team-boy.jpg" alt="">
+            <img src="art/team-boy.jpg" loading="lazy" alt="">
             <span class="team-name">小羊的男朋友</span>
           </span>
           <span class="team-back" aria-hidden="true">
@@ -112,7 +130,7 @@
       <button type="button" class="team-card" aria-label="小羊男朋友的妈妈，翻看简介" aria-pressed="false">
         <span class="team-card-inner">
           <span class="team-front">
-            <img src="art/team-boy-mom.jpg" alt="">
+            <img src="art/team-boy-mom.jpg" loading="lazy" alt="">
             <span class="team-name">小羊男朋友的妈妈</span>
           </span>
           <span class="team-back" aria-hidden="true">
@@ -124,7 +142,7 @@
       <button type="button" class="team-card" aria-label="小羊男朋友的奶奶，翻看简介" aria-pressed="false">
         <span class="team-card-inner">
           <span class="team-front">
-            <img src="art/team-grandma.jpg" alt="">
+            <img src="art/team-grandma.jpg" loading="lazy" alt="">
             <span class="team-name">小羊男朋友的奶奶</span>
           </span>
           <span class="team-back" aria-hidden="true">
@@ -164,6 +182,14 @@
           <a class="photo-download" download="小羊和男朋友的野餐合照.png" hidden>下载照片</a>
         </figcaption>
       </figure>
+      <figure class="album-photo" data-photo="snowman">
+        <div class="photo-print"><img alt="小羊一家四口和自己堆成的雪人" hidden><span>还没拍照</span></div>
+        <figcaption>东北老家 · 雪人合照 <a class="photo-download" download="小羊一家的雪人合照.png" hidden>下载照片</a></figcaption>
+      </figure>
+      <figure class="album-photo" data-photo="ice-fish">
+        <div class="photo-print"><img alt="小羊抱着钓上来的鱼站在冰湖前" hidden><span>还没拍照</span></div>
+        <figcaption>东北老家 · 冰钓合照 <a class="photo-download" download="小羊的冰钓合照.png" hidden>下载照片</a></figcaption>
+      </figure>
     </div>
   </main>
   <dialog class="scene" aria-labelledby="scene-title">
@@ -171,6 +197,7 @@
       <header class="scene-header">
         <h2 id="scene-title"></h2>
         <form method="dialog"><button class="close" aria-label="返回地图" autofocus>×</button></form>
+        <button class="paper-button winter-home" type="button" hidden>回家</button>
       </header>
       <div id="scene-content"></div>
     </div>
@@ -195,12 +222,12 @@
       </header>
       <div class="meal-choices">
         <button type="button" data-open-hotpot>
-          <img src="art/hotpot-table.jpg" alt=""><span>火锅</span>
+          <img src="art/hotpot-table.jpg" loading="lazy" alt=""><span>火锅</span>
         </button>
         <button type="button" data-open-sushi>
-          <img src="art/sushi-table.jpg" alt=""><span>旋转寿司</span>
+          <img src="art/sushi-table.jpg" loading="lazy" alt=""><span>旋转寿司</span>
         </button>
-        <button type="button" data-open-pizza><img src="art/pizza-table.jpg" alt=""><span>吃披萨</span></button>
+        <button type="button" data-open-pizza><img src="art/pizza-table.jpg" loading="lazy" alt=""><span>吃披萨</span></button>
       </div>
     </div>
   </dialog>
@@ -212,7 +239,7 @@
         <form method="dialog"><button class="hotpot-close" type="submit">吃饱饱了</button></form>
       </header>
       <div class="hotpot-table">
-        <img src="art/hotpot-table.jpg" alt="从小羊的座位俯瞰餐桌，红袖子和小羊的碗在画面下方">
+        <img src="art/hotpot-table.jpg" loading="lazy" alt="从小羊的座位俯瞰餐桌，红袖子和小羊的碗在画面下方">
         <button class="hotpot-target hotpot-bowl lamb-bowl" type="button" data-destination="lamb" aria-label="夹给小羊">
           <span class="hotpot-bites" aria-hidden="true"></span><span class="hotpot-label">小羊的碗</span>
         </button>
@@ -243,7 +270,7 @@
         <div class="sushi-menu"></div>
       </section>
       <div class="sushi-table" hidden>
-        <img src="art/sushi-table.jpg" alt="小羊坐在转带前，男朋友的手在桌子右边">
+        <img src="art/sushi-table.jpg" loading="lazy" alt="小羊坐在转带前，男朋友的手在桌子右边">
         <div class="sushi-belt"></div>
       </div>
       <p class="hotpot-message sushi-message" role="status"></p>
@@ -257,7 +284,7 @@
         <form method="dialog"><button class="hotpot-close" type="submit">吃饱饱了</button></form>
       </header>
       <div class="pizza-board">
-        <img src="art/pizza-table.jpg" alt="桌上是一张圆披萨，两只小羊的手在桌边">
+        <img src="art/pizza-table.jpg" loading="lazy" alt="桌上是一张圆披萨，两只小羊的手在桌边">
         <canvas width="600" height="400" aria-hidden="true"></canvas>
       </div>
       <p class="hotpot-message pizza-message" role="status"></p>
@@ -272,8 +299,8 @@
         <form method="dialog"><button type="submit" class="sleep-close">回出租屋</button></form>
       </header>
       <div class="sleep-picture" data-phase="curtain">
-        <img class="sleep-art" src="art/sleep-bedroom.jpg" alt="小羊从床上看到亮着的床头灯、月光和两个人的被子">
-        <div class="sleep-quilt-layer" aria-hidden="true"><img class="sleep-quilt-art" src="art/sleep-bedroom.jpg" alt=""></div>
+        <img class="sleep-art" src="art/sleep-bedroom.jpg" loading="lazy" alt="小羊从床上看到亮着的床头灯、月光和两个人的被子">
+        <div class="sleep-quilt-layer" aria-hidden="true"><img class="sleep-quilt-art" src="art/sleep-bedroom.jpg" loading="lazy" alt=""></div>
         <div class="sleep-curtain-cloth" aria-hidden="true"></div>
         <div class="sleep-shade" aria-hidden="true"></div>
         <button type="button" class="sleep-curtain"><span>拉窗帘</span></button>
@@ -282,7 +309,7 @@
       </div>
       <p class="sleep-hint" role="status">先拉上窗帘。</p>
       <form class="sleep-asleep" method="dialog" hidden><button type="submit">睡着了</button></form>
-      <audio class="sleep-voice" src="audio/sleep-goodnight-quiet.wav" preload="auto"></audio>
+      <audio class="sleep-voice" src="audio/sleep-goodnight-quiet.wav" preload="none"></audio>
     </div>
   </dialog>
 
@@ -301,11 +328,6 @@
           <button type="button" class="fair-lion" aria-label="碰碰小狮子的脑袋"></button>
           <button type="button" class="fair-photo-take">拍张合照</button>
         </div>
-        <figure class="fair-photo" hidden>
-          <img alt="小羊和爸爸妈妈的像素庙会合照">
-          <figcaption></figcaption>
-          <button type="button" class="fair-photo-close">收好合照</button>
-        </figure>
       </div>
       <div class="fair-ring-controls">
         <div class="fair-aim-tools">
@@ -379,9 +401,9 @@
   </template>
   <template id="jingzhou">
     <div class="scene-picture">
-      <img class="scene-art" src="art/jingzhou.webp" alt="荆州家里的院子里，妈妈穿着浅紫色针织衫在玩手机，姥姥坐在旁边晒太阳">
+      <img class="scene-art" src="art/jingzhou.webp" alt="荆州家里的院子里，妈妈穿着浅紫色针织衫在玩手机，奶奶坐在旁边晒太阳">
       <button class="courtyard-person courtyard-mom" type="button" data-relative="妈妈" aria-label="妈妈" aria-pressed="false"></button>
-      <button class="courtyard-person courtyard-grandma" type="button" data-relative="姥姥" aria-label="姥姥" aria-pressed="false"></button>
+      <button class="courtyard-person courtyard-grandma" type="button" data-relative="奶奶" aria-label="奶奶" aria-pressed="false"></button>
       <p class="scene-speech courtyard-speech" role="status"></p>
       <button class="prop cat" aria-label="摸摸牛牛" aria-pressed="false">
         <img src="art/cat.webp" data-alternate="art/cat-belly.webp" alt="">
@@ -390,11 +412,184 @@
     </div>
     <p class="courtyard-name" aria-live="polite"></p>
   </template>
+  <template id="winter-check">
+    <div class="winter-choices">
+      <button class="paper-button" type="button" data-winter-choice="ready">是的！我穿上了！</button>
+      <button class="paper-button" type="button" data-winter-choice="wait">还没有！你等会！</button>
+    </div>
+  </template>
+  <template id="dongbei-visit">
+    <div class="scene-picture dongbei-visit-picture">
+      <img class="scene-art" src="art/dongbei-welcome.webp?v=doorway-soft" width="1536" height="1024" alt="从雪地上的小羊视角看，银白短发的姥姥站在家门口，微笑着朝小羊伸手，招呼她进屋。门里亮着暖暖的炉火。">
+    </div>
+    <div class="dongbei-conversation">
+      <p class="dongbei-line" aria-live="polite"><strong>姥姥</strong> <span>（笑着招手）外边冷不冷呀</span></p>
+      <div class="dongbei-actions">
+        <button class="paper-button" type="button" data-dongbei-reply>姥姥我不冷！我穿的厚厚的！</button>
+        <button class="paper-button" type="button" data-dongbei-ask hidden>继续</button>
+        <button class="paper-button" type="button" data-dongbei-food="pie" hidden>酸菜馅饼</button>
+        <button class="paper-button" type="button" data-dongbei-food="dumplings" hidden>饺子</button>
+      </div>
+    </div>
+  </template>
+  <template id="dongbei-dumpling-pot">
+    <div class="scene-picture dumpling-pot">
+      <img class="scene-art" src="art/dongbei-dumpling-pot.webp" width="1536" height="1024" alt="小羊和姥姥站在一口冒着热气的饺子锅前。">
+      <button class="dumpling-grandma" type="button" aria-label="听姥姥说话" aria-expanded="false"></button>
+      <p class="dumpling-pot-speech" hidden><strong>姥姥</strong> 小羊，这一锅饺子里面有一个包了幸运硬币。姥姥告诉你长啥样哦！</p>
+    </div>
+    <div class="dongbei-conversation dumpling-clue-panel" hidden>
+      <div class="dumpling-clue"></div>
+      <div class="dongbei-actions">
+        <button class="paper-button dumpling-start" type="button">去找幸运饺子</button>
+      </div>
+    </div>
+  </template>
+  <template id="dongbei-dumpling-plate">
+    <section class="dumpling-game">
+      <div class="dumpling-plate" role="group" aria-label="一盘饺子"></div>
+      <p class="dongbei-line dumpling-result" role="status">凭记忆挑一只饺子尝尝。</p>
+    </section>
+  </template>
+  <template id="dongbei-dumpling-family">
+    <div class="scene-picture">
+      <img class="scene-art" src="art/dongbei-dumpling-family.webp" width="1536" height="1024" alt="小羊和爸爸、妈妈、姥姥围坐在东北火炕上。小羊举起幸运硬币，四个人都笑了。">
+      <div class="dongbei-bubbles">
+        <p class="dongbei-bubble dongbei-bubble-grandma"><span class="dongbei-speaker">姥姥：</span>来，趁热尝一口。</p>
+        <p class="dongbei-bubble dongbei-bubble-lamb"><span class="dongbei-speaker">小羊：</span>姥姥真好吃！</p>
+      </div>
+      <button class="winter-mom" type="button" aria-label="妈妈" aria-expanded="false"></button>
+    </div>
+  </template>
+  <template id="dongbei-pie">
+    <section class="pie-game" data-phase="fill">
+      <div class="pie-worktop">
+        <img class="pie-background" src="art/dongbei-pie-board.webp" width="1125" height="750" alt="">
+        <div class="pie-pan" aria-hidden="true"></div>
+        <div class="pie-dough" aria-hidden="true"><span class="pie-filling"></span></div>
+        <div class="pie-seam" role="group" aria-label="面皮边缘" hidden></div>
+      </div>
+      <div class="dongbei-conversation pie-instructions">
+        <p class="pie-step">包馅饼</p>
+        <p class="dongbei-line pie-message" role="status">先舀一勺酸菜馅，放到面皮中间。</p>
+        <div class="dongbei-actions">
+          <button class="paper-button pie-action" type="button">舀一勺酸菜馅</button>
+        </div>
+      </div>
+    </section>
+  </template>
+  <template id="dongbei">
+    <div class="scene-picture">
+      <img class="scene-art" src="art/dongbei-kang.webp?v=family-pies" width="1536" height="1024" alt="小羊和爸爸、妈妈、姥姥围坐在东北火炕上，笑着吃桌上的酸菜馅饼。">
+      <div class="dongbei-bubbles">
+        <p class="dongbei-bubble dongbei-bubble-grandma"><span class="dongbei-speaker">姥姥：</span>来，趁热尝一口。</p>
+        <p class="dongbei-bubble dongbei-bubble-lamb"><span class="dongbei-speaker">小羊：</span>姥姥真好吃！</p>
+      </div>
+      <button class="winter-mom" type="button" aria-label="妈妈" aria-expanded="false"></button>
+    </div>
+  </template>
+  <template id="winter-invitation">
+    <div class="winter-invitation" hidden>
+      <p class="winter-mom-speech" role="status"></p>
+      <div class="dongbei-actions winter-outing-answers">
+        <button class="paper-button" type="button" data-winter-outing="yes">走走走！咱上哪儿啊</button>
+        <button class="paper-button" type="button" data-winter-outing="no">不要不要 外面好冷呀 我懒得穿衣服</button>
+      </div>
+    </div>
+  </template>
+  <template id="winter-outdoors">
+    <div class="scene-picture"><img class="scene-art" src="art/winter-ice.webp" width="1200" height="800" alt="远处是雪山和树林，近处是一片开阔的冰湖。"></div>
+    <div class="dongbei-actions winter-menu">
+      <button class="paper-button" type="button" data-winter-game="winter-sled">玩爬犁</button>
+      <button class="paper-button" type="button" data-winter-game="winter-snowman">堆雪人</button>
+      <button class="paper-button" type="button" data-winter-game="winter-fishing">冰钓</button>
+    </div>
+  </template>
+  <template id="winter-snowman">
+    <section class="winter-game snow-workshop">
+      <div class="snow-workbench">
+        <div class="winter-photo-stage">
+          <canvas class="winter-canvas snow-canvas" width="560" height="465" role="img" aria-label="雪地上正在堆的雪人"></canvas>
+        </div>
+        <p class="winter-status" role="status"></p>
+        <div class="dongbei-actions">
+          <button class="paper-button" type="button" data-snow-roll>滚雪球</button>
+          <button class="paper-button" type="button" data-snow-undo disabled>拿掉一层</button>
+        </div>
+      </div>
+      <div class="snow-options">
+        <div class="snow-steps" role="group" aria-label="雪人选项">
+          <button type="button" data-snow-step="body" aria-pressed="true">雪球</button>
+          <button type="button" data-snow-step="face" aria-pressed="false">表情和手</button>
+          <button type="button" data-snow-step="clothes" aria-pressed="false">帽子和围巾</button>
+        </div>
+        <div class="winter-build">
+          <label>叠几层 <select data-snow="layers"><option value="2">两层</option><option value="3">三层</option></select></label>
+          <label>雪球大小 <select data-snow="size"><option value=".83">小</option><option value="1" selected>中</option><option value="1.15">大</option></select></label>
+          <label>歪头 <select data-snow="tilt"><option value="-.18">左歪</option><option value="0" selected>摆正</option><option value=".18">右歪</option></select></label>
+          <label>帽子 <select data-snow="hat"><option value="knit">毛线帽</option><option value="bucket">小铁桶</option><option value="none">不戴</option></select></label>
+          <label>围巾 <select data-snow="scarf"><option value="#ab5552">枣红</option><option value="#3f766f">松绿</option><option value="none">不戴</option></select></label>
+          <label>鼻子 <select data-snow="nose"><option value="carrot">胡萝卜</option><option value="berry">红果</option><option value="none">不装</option></select></label>
+          <label>手 <select data-snow="arms"><option value="up">树枝举高</option><option value="down">树枝放低</option><option value="none">不装</option></select></label>
+        </div>
+        <div class="dongbei-actions">
+          <button class="paper-button" type="button" data-winter-photo disabled>堆好了！</button>
+          <a class="winter-album" href="#photos" hidden>查看 Photos</a>
+        </div>
+      </div>
+    </section>
+  </template>
+  <template id="winter-sled">
+    <section class="winter-game">
+      <div class="winter-ice-stage"><canvas class="winter-canvas" width="900" height="600" role="img" aria-label="冰面上的爬犁赛道"></canvas></div>
+      <p class="winter-status" role="status">左右转向，按住 ↑ 或「加速」就能滑得更快。</p>
+      <div class="winter-readout"><label>路程 <progress class="sled-distance" max="1000" value="0"></progress></label><span class="sled-meters">0 / 1000 米</span></div>
+      <div class="sled-controls">
+        <button class="paper-button winter-steer sled-boost" type="button" data-steer="boost" aria-label="向前加速">↑ 加速</button>
+        <button class="paper-button winter-steer" type="button" data-steer="-1" aria-label="向左转">←</button>
+        <button class="paper-button sled-start" type="button">出发</button>
+        <button class="paper-button winter-steer" type="button" data-steer="1" aria-label="向右转">→</button>
+      </div>
+    </section>
+  </template>
+  <template id="winter-fishing">
+    <section class="winter-game winter-fishing">
+      <div class="winter-ice-stage fishing-stage" data-fishing="ready">
+        <canvas class="winter-canvas" width="900" height="600" role="img" aria-label="冰湖上的钓竿、冰洞和浮漂"></canvas>
+      </div>
+      <div class="winter-photo-stage fishing-photo" hidden>
+        <canvas class="winter-canvas" width="1200" height="800" role="img" aria-label="小羊面对镜头，双手托着钓到的鱼"></canvas>
+      </div>
+      <p class="winter-status" role="status">把线放进冰洞，等浮漂沉下去再提竿。</p>
+      <div class="winter-readout fishing-meters" hidden>
+        <label>鱼线松紧 <meter class="fishing-tension" min="0" low="15" high="76" optimum="45" max="100" value="0"></meter></label>
+        <label>收线进度 <progress class="fishing-progress" max="100" value="0"></progress></label>
+      </div>
+      <div class="dongbei-actions">
+        <button class="paper-button fishing-action" type="button">放下鱼线</button>
+        <button class="paper-button fishing-reel" type="button" hidden>按住收线</button>
+        <button class="paper-button" type="button" data-winter-photo hidden disabled>拍照</button>
+        <a class="winter-album" href="#photos" hidden>查看 Photos</a>
+      </div>
+    </section>
+  </template>
   <template id="letter">
     <div class="letter-paper">
       <span class="letter-heart" aria-hidden="true">♥</span>
       <p>小羊，我给你做了一个周末。</p>
     </div>
   </template>
+  <dialog class="photo-preview" aria-labelledby="photo-preview-title">
+    <div class="photo-preview-content">
+      <figure>
+        <img alt="">
+        <figcaption id="photo-preview-title"></figcaption>
+      </figure>
+      <div class="photo-preview-actions">
+        <button class="paper-button" type="button" data-photo-save>存入相册</button>
+        <button class="paper-button" type="button" data-photo-discard>关闭</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

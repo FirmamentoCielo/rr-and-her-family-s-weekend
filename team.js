@@ -14,6 +14,7 @@
   const minimumVolume=.001;
   const fadeDuration=550;
   let enabled=true;
+  let musicReady=false;
   let activePage=home;
   let fadeFrame;
   let targetVolume=musicVolume;
@@ -87,7 +88,7 @@
     else if(!enabled) {
       if(pendingPlayback) stopMusic();
       else if(!music.paused) fadeMusic(0);
-    } else if(music.paused) {
+    } else if(music.paused && musicReady) {
       music.volume=minimumVolume;
       targetVolume=0;
       const playback=music.play();
@@ -99,7 +100,7 @@
       },()=>{
         if(pendingPlayback===playback) stopMusic();
       });
-    } else if(!pendingPlayback) {
+    } else if(!music.paused && !pendingPlayback) {
       fadeMusic(musicVolume);
     }
     toggle.setAttribute("aria-pressed",String(enabled));
@@ -107,11 +108,15 @@
   }
   toggle.addEventListener("click",()=>{
     enabled=!enabled;
+    musicReady=true;
     try { localStorage.setItem("weekend-bgm",enabled?"on":"off"); } catch {}
     updateMusic();
   });
   function retryMusic(event) {
-    if(enabled&&music.paused&&!event.target.closest(".music-toggle")) updateMusic();
+    if(enabled&&music.paused&&!event.target.closest(".music-toggle")) {
+      musicReady=true;
+      updateMusic();
+    }
   }
   // Browsers may require an interaction before playing audible media.
   document.addEventListener("click",retryMusic);
@@ -121,5 +126,9 @@
   scenes.observe(tour,{attributeFilter:["open"]});
   scenes.observe(tourTitle,{childList:true,subtree:true});
   updateMusic();
+  home.querySelector(".map-art").decode().catch(()=>{}).then(()=>{
+    musicReady=true;
+    updateMusic();
+  });
 })();
 

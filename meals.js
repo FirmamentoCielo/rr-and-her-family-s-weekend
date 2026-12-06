@@ -39,24 +39,27 @@
     blanket: ["blanket.mp3", .55],
     ducks: ["ducks.wav", .62],
     boil: ["boil.mp3", .40],
+    sizzle: ["pie-sizzle.wav", .24],
     crunch: ["crunch.wav", .69],
     shutter: ["camera-shutter.wav", .45],
   };
-  const clips = new Map(Object.entries(recordings).map(([name, [file, volume]]) => {
-    const sound = new Audio("./audio/" + file);
-    sound.preload = "auto";
-    sound.volume = volume;
-    sound.loop = name === "boil";
-    return [name, sound];
-  }));
+  const clips = new Map();
 
   window.weekendSounds = (kind) => {
     const name = kind === "boil-start" ? "boil" : kind.replace(/-stop$/, "");
-    const sound = clips.get(name);
-    if (!sound) return;
+    const stopping = kind.endsWith("-stop");
+    let sound = clips.get(name);
+    if (!sound) {
+      if (stopping || !Object.hasOwn(recordings, name)) return;
+      const [file, volume] = recordings[name];
+      sound = new Audio("./audio/" + file);
+      sound.volume = volume;
+      sound.loop = name === "boil" || name === "sizzle";
+      clips.set(name, sound);
+    }
     sound.pause();
     sound.currentTime = 0;
-    if (!kind.endsWith("-stop")) sound.play().catch(() => {});
+    if (!stopping) sound.play().catch(() => {});
   };
 
 
